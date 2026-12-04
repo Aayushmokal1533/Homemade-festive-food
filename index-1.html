@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#782d1d"><title>Homemade Festive Food | Fresh Homemade Sweets</title>
+<style>
+:root{--m:#782d1d;--gold:#f4c66a;--bg:#fff8ec;--green:#26754a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#30221c;font-family:system-ui,Arial,sans-serif}.wrap{max-width:1000px;margin:auto;padding:16px}.hero{background:linear-gradient(135deg,#572018,#9b4326);color:white;text-align:center;padding:30px 18px;border-radius:20px}.hero h1{font-size:clamp(30px,6vw,46px);margin:8px}.hero p{color:#ffe9d2}.pill{display:inline-block;background:#ffdf9c;color:#54251a;border-radius:24px;padding:8px 14px;font-weight:800}.section{margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card,.panel{background:white;border:1px solid #eadac9;border-radius:16px;overflow:hidden}.food{width:100%;height:175px;object-fit:cover;display:block;background:#f2e4d0}.body{padding:14px}.price{font-size:21px;font-weight:850;color:var(--green)}.qty{display:flex;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}.qty button,.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}.qty button{background:var(--m);color:white;font-size:18px;min-width:40px}.qty span{font-weight:750;min-width:58px;text-align:center}.panel{padding:16px}.coupon{border:1px dashed #c99a55;background:#fffaf1;padding:12px;border-radius:12px;margin:0;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}#couponList{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:16px 0}.coupon strong{font-size:15px}.status{font-size:11px;font-weight:900;border-radius:20px;padding:5px 9px;background:#eee;color:#6c625b}.status.ok{background:#e0f4e7;color:#176b36}.status.wait{background:#fff0d2;color:#86530a}.muted{color:#806f65;font-size:13px}input,textarea{width:100%;padding:12px;border:1px solid #d9c8b7;border-radius:9px;margin:6px 0 12px;font:inherit}label{font-weight:700}.line{display:flex;justify-content:space-between;margin:8px 0;gap:12px}.total{font-size:22px;font-weight:900}.footer{background:#572018;color:white;text-align:center;border-radius:16px;padding:20px;margin:24px 0}.coupon-actions{display:flex;gap:8px}.coupon-actions input{flex:1;min-width:0}.btn{background:var(--m);color:white}.btn.gold{background:#e5ad43;color:#3a2114}@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}.food{height:135px}.body{padding:10px}.qty{gap:5px}.qty button{min-width:34px;padding:8px}}
+</style></head><body><main class="wrap">
+<header class="hero"><span class="pill">Fresh • Homemade • Festive</span><h1>Homemade Festive Food</h1><p>मकर संक्रांत फराळ · घरगुती चव, प्रेमाने तयार</p><p>Order on WhatsApp: <b>9987058111</b></p></header>
+<h2 class="section">Our Homemade Specials</h2><p class="muted">Choose quantity in 250 g steps. Available quantities: 250 g, 500 g, 750 g, 1 kg and above.</p><div class="grid" id="products"></div>
+<section class="section panel" id="coupons"><h2>🎁 All Festive Discount Coupons</h2><p class="muted"><b>40 coupons available.</b> Browse every offer in this separate coupons section. Eligibility updates automatically based on your cart. Only one coupon can be used per order.</p><div id="couponList"></div><div class="coupon-actions"><input id="coupon" placeholder="Enter coupon code"><button class="btn" onclick="applyCoupon()">Apply</button></div><p id="couponMsg" class="muted" aria-live="polite"></p></section>
+<section class="section panel"><h2>Your Order</h2><div id="cart"><p class="muted">Your cart is empty. Add items to begin.</p></div><hr><div class="line"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="line"><span>Discount</span><b id="discount">₹0</b></div><div class="line"><span>Handling charge</span><b id="handling">₹0</b></div><div class="line"><span>Long-distance delivery</span><b>As applicable</b></div><p class="muted">Long-distance delivery charge, if applicable, will be confirmed from your address and added to the final payable amount.</p><div class="line total"><span>Payable before delivery</span><span id="total">₹0</span></div></section>
+<section class="section panel"><h2>Checkout Details</h2><label>Your name</label><input id="name" placeholder="Enter your full name"><label>Mobile number</label><input id="mobile" inputmode="tel" placeholder="Enter mobile number"><label>Delivery address</label><textarea id="address" rows="3" placeholder="House / street / area / city / pincode"></textarea><label>Order instructions (optional)</label><textarea id="notes" rows="2" placeholder="Any special instructions"></textarea><button class="btn gold" style="width:100%;padding:14px" onclick="checkout()">Place Order on WhatsApp</button><p class="muted">Your order will open in WhatsApp for confirmation. Delivery charges will be confirmed separately.</p></section>
+<footer class="footer"><b>Homemade Festive Food</b><p>Made with love for your celebrations</p><b>WhatsApp: 9987058111</b></footer></main>
+<script>
+const items=[
+{name:"Rava Ladoo",price:400,img:"https://www.delightfoods.com/cdn/shop/files/ACE_-_Rawa_Unde_1_of_4.jpg?v=1716983160&width=900"},
+{name:"Besan Ladoo",price:450,img:"https://www.cadburydessertscorner.com/hs-fs/hubfs/dc-website-2022/articles/step-besan-ke-ladoo-recipe-perfect-sweet-for-rakhi-celebrations/feature-step-by-step-besan-ke-ladoo-recipe.webp?height=432&name=feature-step-by-step-besan-ke-ladoo-recipe.webp&width=768"},
+{name:"Tilgul Ladoo",price:500,img:"https://im.rediff.com/getahead/2024/jan/12food1.jpg?h=900&w=670"},
+{name:"Tilachi Chikki",price:400,img:"https://standardcoldpressedoil.com/wp-content/uploads/2022/11/Sesame-Chikki.jpg"},
+{name:"Shengdana Chikki",price:250,img:"https://malvasfood.com/cdn/shop/files/Peamut_C_hikki_1.png?v=1737700054&width=900"}
+];
+const coupons=[
+{code:"SANKRANTI10",desc:"10% off on orders ₹500+",min:500,type:"percent",value:10},
+{code:"FARAL15",desc:"15% off on orders ₹1,500+",min:1500,type:"percent",value:15},
+{code:"SWEET100",desc:"₹100 off on orders ₹1,000+",min:1000,type:"flat",value:100},
+{code:"WELCOME50",desc:"₹50 off on orders ₹500+",min:500,type:"flat",value:50},
+{code:"TILGUL20",desc:"20% off Tilgul Ladoo (minimum ½ kg)",min:250,type:"tilgul",value:20},
+{code:"FAMILY200",desc:"₹200 off on orders ₹2,500+",min:2500,type:"flat",value:200},
+{code:"FESTIVE5",desc:"5% off on orders ₹300+",min:300,type:"percent",value:5},
+{code:"FARAL10",desc:"10% off on orders ₹1,000+",min:1000,type:"percent",value:10},
+{code:"SWEET150",desc:"₹150 off on orders ₹1,800+",min:1800,type:"flat",value:150},
+{code:"LOYAL10",desc:"10% off on orders ₹2,000+",min:2000,type:"percent",value:10},
+{code:"BULK20",desc:"20% off on orders ₹3,000+",min:3000,type:"percent",value:20},
+{code:"TILGUL50",desc:"₹50 off Tilgul Ladoo (minimum ½ kg)",min:250,type:"tilgulflat",value:50},
+{code:"CHIKKI10",desc:"10% off Chikki items (minimum ₹500 Chikki)",min:500,type:"chikki",value:10},
+{code:"FIRSTORDER75",desc:"₹75 off on orders ₹750+",min:750,type:"flat",value:75},
+{code:"HAPPY250",desc:"₹250 off on orders ₹3,000+",min:3000,type:"flat",value:250},
+{code:"FAMILY15",desc:"15% off on orders ₹2,000+",min:2000,type:"percent",value:15},
+{code:"SWEET5",desc:"5% off on orders ₹400+",min:400,type:"percent",value:5},
+{code:"MITHAI100",desc:"₹100 off on orders ₹1,200+",min:1200,type:"flat",value:100},
+{code:"FESTIVE12",desc:"12% off on orders ₹2,500+",min:2500,type:"percent",value:12},
+{code:"BIGBASKET",desc:"₹300 off on orders ₹4,000+",min:4000,type:"flat",value:300},
+{code:"MEGA25",desc:"25% off on orders ₹5,000+",min:5000,type:"percent",value:25},
+{code:"LADOO10",desc:"10% off Ladoo items (minimum ₹500 Ladoo)",min:500,type:"ladoo",value:10},
+{code:"CHIKKI50",desc:"₹50 off Chikki items (minimum ₹500 Chikki)",min:500,type:"chikkiflat",value:50},
+{code:"SANKRANTI150",desc:"₹150 off on orders ₹1,500+",min:1500,type:"flat",value:150},
+{code:"PARTY18",desc:"18% off on orders ₹3,500+",min:3500,type:"percent",value:18},
+{code:"SUPER400",desc:"₹400 off on orders ₹6,000+",min:6000,type:"flat",value:400},
+{code:"TILSPECIAL15",desc:"15% off Tilgul Ladoo (minimum 1 kg)",min:500,type:"tilgul",value:15},
+{code:"HOMEMADE8",desc:"8% off on orders ₹800+",min:800,type:"percent",value:8},
+{code:"SWEET25",desc:"₹25 off on orders ₹250+",min:250,type:"flat",value:25},
+{code:"FARAL7",desc:"7% off on orders ₹700+",min:700,type:"percent",value:7},
+{code:"MITHAI75",desc:"₹75 off on orders ₹900+",min:900,type:"flat",value:75},
+{code:"FESTIVE20",desc:"20% off on orders ₹4,000+",min:4000,type:"percent",value:20},
+{code:"CELEBRATE300",desc:"₹300 off on orders ₹5,000+",min:5000,type:"flat",value:300},
+{code:"HOMEMADE12",desc:"12% off on orders ₹1,200+",min:1200,type:"percent",value:12},
+{code:"SANKRANTI5",desc:"5% off on orders ₹250+",min:250,type:"percent",value:5},
+{code:"FAMILY75",desc:"₹75 off on orders ₹1,000+",min:1000,type:"flat",value:75},
+{code:"PARTY10",desc:"10% off on orders ₹3,000+",min:3000,type:"percent",value:10},
+{code:"MEGA500",desc:"₹500 off on orders ₹7,500+",min:7500,type:"flat",value:500},
+{code:"SWEET18",desc:"18% off on orders ₹3,000+",min:3000,type:"percent",value:18},
+{code:"THANKYOU100",desc:"₹100 off on orders ₹1,500+",min:1500,type:"flat",value:100}];
+let cart={},active=null;const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const qtyLabel=q=>q<1?(q*1000)+" g":(Number.isInteger(q)?q:q.toFixed(2))+" kg";
+document.getElementById("products").innerHTML=items.map((p,i)=>'<article class="card"><img class="food" src="'+p.img+'" alt="'+p.name+'" loading="lazy" onerror="this.onerror=null;this.src=\'https://placehold.co/700x450/f3e4d0/782d1d?text='+encodeURIComponent(p.name)+'\'"><div class="body"><h3>'+p.name+'</h3><div class="price">'+money(p.price)+' / kg</div><div class="qty"><button aria-label="Decrease '+p.name+' quantity" onclick="change('+i+',-0.25)">−</button><span id="q'+i+'">0 g</span><button aria-label="Increase '+p.name+' quantity" onclick="change('+i+',0.25)">+</button></div><p class="muted">Tap + / − to adjust by 250 g</p></div></article>').join("");
+function subtotal(){return Object.entries(cart).reduce((s,[i,q])=>s+items[i].price*q,0)}
+function eligible(c){let s=subtotal();if(s<c.min)return false;if(c.type==="tilgul"||c.type==="tilgulflat")return (cart[2]||0)>=(c.code==="TILSPECIAL15"?1:.5);if(c.type==="chikki"||c.type==="chikkiflat")return (cart[3]||0)*400+(cart[4]||0)*250>=500;if(c.type==="ladoo")return (cart[0]||0)*400+(cart[1]||0)*450+(cart[2]||0)*500>=500;return true}
+function renderCoupons(){document.getElementById("couponList").innerHTML=coupons.map(c=>'<div class="coupon"><div><strong>'+c.code+'</strong><div class="muted">'+c.desc+'</div></div><span class="status '+(eligible(c)?"ok":"wait")+'">'+(eligible(c)?"ACTIVE · ELIGIBLE":"ACTIVE · NOT YET ELIGIBLE")+'</span></div>').join("")}
+function change(i,n){cart[i]=Math.max(0,Math.round(((cart[i]||0)+n)*4)/4);if(!cart[i])delete cart[i];document.getElementById("q"+i).textContent=qtyLabel(cart[i]||0);if(active&&!eligible(coupons.find(c=>c.code===active))){active=null;document.getElementById("couponMsg").textContent="Previous coupon removed because the cart no longer meets its eligibility."}render()}
+function applyCoupon(){let c=coupons.find(x=>x.code===document.getElementById("coupon").value.trim().toUpperCase());if(!c){active=null;document.getElementById("couponMsg").textContent="Invalid coupon code.";render();return}if(!eligible(c)){active=null;document.getElementById("couponMsg").textContent="This coupon is active, but your cart is not eligible yet. Check its minimum order requirement.";render();return}active=c.code;document.getElementById("couponMsg").textContent=c.code+" applied successfully!";render()}
+function discount(){let c=coupons.find(x=>x.code===active);if(!c||!eligible(c))return 0;let s=subtotal(),d=0;if(c.type==="percent")d=s*c.value/100;if(c.type==="flat")d=c.value;if(c.type==="tilgul")d=(cart[2]||0)*items[2].price*c.value/100;if(c.type==="tilgulflat")d=c.value;if(c.type==="chikki")d=((cart[3]||0)*items[3].price+(cart[4]||0)*items[4].price)*c.value/100;if(c.type==="chikkiflat")d=c.value;if(c.type==="ladoo")d=((cart[0]||0)*items[0].price+(cart[1]||0)*items[1].price+(cart[2]||0)*items[2].price)*c.value/100;return Math.min(s,Math.max(0,d))}
+function render(){let rows=Object.entries(cart);document.getElementById("cart").innerHTML=rows.length?rows.map(([i,q])=>'<div class="line"><span>'+items[i].name+' × '+qtyLabel(q)+'</span><b>'+money(items[i].price*q)+'</b></div>').join(""):'<p class="muted">Your cart is empty. Add items to begin.</p>';let s=subtotal(),d=discount(),h=s?20:0;document.getElementById("subtotal").textContent=money(s);document.getElementById("discount").textContent="−"+money(d);document.getElementById("handling").textContent=money(h);document.getElementById("total").textContent=money(s-d+h);renderCoupons()}
+function checkout(){let name=document.getElementById("name").value.trim(),mobile=document.getElementById("mobile").value.trim(),address=document.getElementById("address").value.trim(),notes=document.getElementById("notes").value.trim();if(!Object.keys(cart).length)return alert("Please add at least one item.");if(!name||!mobile||!address)return alert("Please enter your name, mobile number and delivery address.");let lines=Object.entries(cart).map(([i,q])=>items[i].name+" — "+qtyLabel(q)+" = "+money(items[i].price*q));let s=subtotal(),d=discount(),h=s?20:0;let msg=encodeURIComponent("HOMEMADE FESTIVE FOOD ORDER\n\nName: "+name+"\nMobile: "+mobile+"\nAddress: "+address+"\n\n"+lines.join("\n")+"\n\nSubtotal: "+money(s)+"\nCoupon: "+(active||"None")+"\nDiscount: "+money(d)+"\nHandling: "+money(h)+"\nPayable before delivery: "+money(s-d+h)+"\nDelivery: Long-distance charge, if applicable, to be confirmed.\nInstructions: "+(notes||"None"));window.open("https://wa.me/919987058111?text="+msg,"_blank")}
+render();
+</script></body></html>
